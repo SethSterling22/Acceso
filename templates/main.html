@@ -1,0 +1,255 @@
+{% load static %}
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Main Page</title>
+   <link rel="stylesheet" href="{% static 'login/styles.css' %}">
+   <link rel="icon" type="image/png" href="{% static 'login/assets/icono_acceso.png' %}">
+</head>
+
+<style>
+   .body {
+      overflow: hidden;
+   }
+
+.curtain {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 120%;
+   height: 20vh;
+   /* background: linear-gradient(to right, #254057 0%, #254057 50%, #355c7d 50%, #355c7d 75%, #3976b8dd 75%, #3976b80d 100%); */
+   background: linear-gradient(to right, #173957, #266092, #3976b80f 80%, #3976b805 100%);
+   animation: reveal 2s forwards;
+   z-index: 99999;
+}
+
+@keyframes reveal {
+   0% {
+      transform: translateX(0);
+   }
+   100% {
+      transform: translateX(-100%);
+   }
+}
+</style>
+
+<!-- Invocación del efecto de cortina al cargar la página -->
+<div class="curtain"><div class="curtain" style="height: 40vh;"><div class="curtain" style="height: 60vh;"><div class="curtain" style="height: 80vh;"><div class="curtain" style="height: 100vh;"></div></div></div></div></div>
+
+<body>
+<div class="container" style="height: 100vh;">
+   <div class="wrapper" style="height: 100vh;">
+      <div class="container_main">
+         
+         <br>
+         
+         <a class="brutalist-card__button brutalist-card__button--mark" href="#" name='data-modal' data-modal="Agregar">Agregar</a>
+         <div class="table_pass_tittle" placeholder="User Name">Hola "Nombre del usuario" <span id="emoji" style="font-size: 2rem;">🤓</span></div>
+
+         <!-- ////////////////// Tabla con las contraseñas del ususario ////////////////// -->
+         <div class="table_content">
+            
+            <div class="table_row_subtittle">
+               <div class="table_pass_subtittle" style="width:10%;">Cuenta</div>
+               <div class="table_pass_subtittle" style="width:20%;">Ususario</div>
+               <div class="table_pass_subtittle" style="width:25%;">E-mail</div>
+               <div class="table_pass_subtittle" style="width:25%;">Última vista</div>
+               <div class="table_pass_subtittle" style="width:20%;">Opciones</div>
+            </div>
+            <div class="border-bottom"></div>
+
+            <!-- ////////////////// Contenido de la tabla ////////////////// -->
+            <div class="table_row_content">
+               <!-- Se llena de manera prograsiva dependiendo de cuántas credenciales se tengan -->
+                  <div class="table_pass_text" style="width:10%;"s name="Cuenta">
+                     placeholder
+                  </div>
+               <!-- Se llena de manera prograsiva dependiendo de cuántas credenciales se tengan -->
+                  <div class="table_pass_text" style="width:20%;" name="Usuario">
+                     placeholder
+                  </div>
+                  <div class="table_pass_text" style="width:25%;" name="Email">
+                     placeholder@place.holder
+                  </div>
+                  <div class="table_pass_text" style="width:25%;" name="Ultimavista">
+                     place/holder/2024
+                  </div>
+                  <div class="table_pass_text" style="width:20%;" name="Opciones">
+                     <img src="{% static 'login/assets/copy.png' %}" alt="Logout Image" width="20vh">
+                     <img src="{% static 'login/assets/ver.png' %}" alt="Logout Image" width="20vh" name='data-modal' data-modal="Ver">
+                     <img src="{% static 'login/assets/editar.png' %}" alt="Logout Image" width="20vh" name='data-modal' data-modal="Editar">
+                     <img src="{% static 'login/assets/borrar.png' %}" alt="Logout Image" width="20vh" name='data-modal' data-modal="Eliminar">
+                  </div>
+               </div>
+               <!-- ////////////////// Contenido de la tabla ////////////////// -->
+               
+               <div class="table_row_content">
+                  <!-- Se llena de manera prograsiva dependiendo de cuántas credenciales se tengan -->
+                     <div class="table_pass_text" style="width:10%;" name="Cuenta">
+                        holiwi
+                     </div>
+                  <!-- Se llena de manera prograsiva dependiendo de cuántas credenciales se tengan -->
+                     <div class="table_pass_text" style="width:20%;" name="Usuario">
+                        holiwi kuw
+                     </div>
+                     <div class="table_pass_text" style="width:25%;" name="Email">
+                        holiwi
+                     </div>
+                     <div class="table_pass_text" style="width:25%;" name="Ultimavista">
+                        holiwi
+                     </div>
+                     <div class="table_pass_text" style="width:20%;" name="Opciones">
+                        <img src="{% static 'login/assets/copy.png' %}" alt="Logout Image" width="20vh" name='data-modal' data-modal="">
+                        <img src="{% static 'login/assets/ver.png' %}" alt="Logout Image" width="20vh" name='data-modal' data-modal="Ver">
+                        <img src="{% static 'login/assets/editar.png' %}" alt="Logout Image" width="20vh" name='data-modal' data-modal="Editar">
+                        <img src="{% static 'login/assets/borrar.png' %}" alt="Logout Image" width="20vh" name='data-modal' data-modal="Eliminar">
+                     </div>
+                  </div>
+                  
+            </div>
+            <!-- ////////////////// Tabla con las contraseñas del ususario ////////////////// -->
+
+            <!-- ////////////////// Formulario para agregar ////////////////// -->
+            <div class="modal" id="modal">
+               <div class="modal-content" id="modalContent">
+
+                  <h2 id="modalTitle"></h2>
+                  <form id="modalForm"></form>
+
+                  <div style="display: flex; justify-content: space-between;">
+                  <span class="brutalist-card__button brutalist-card__button--read" style=" margin: 5px; padding: 0.5rem; font-size: 0.7rem; width: 12vh;" id="closeModal" href="#">Cancelar</span>
+                  <span class="brutalist-card__button brutalist-card__button--mark" style=" margin: 5px; padding: 0.5rem; font-size: 0.7rem; width: 12vh;" href="#">Aceptar</span>
+               </div>
+            </div>
+            </div>
+            <!-- ////////////////// Formulario para agregar ////////////////// -->
+
+            <!-- ////////////////// Tarjeta de salida ////////////////// -->
+            <a class="brutalist-card__button brutalist-card__button--read" style="position: absolute; bottom: 1.5rem; right: 2rem;" href="#">
+               <span style="margin-left: 2vh;">Salir</span>
+               <div class="logout" style="padding-left: 1vh;"><img src="{% static 'login/assets/logout.png' %}" alt="Logout Image" width="25vh"></div>
+            </a>
+            <!-- ////////////////// Tarjeta de salida ////////////////// -->
+         
+      </div>
+   </div>
+</div>
+
+</body>
+
+<script>
+   /////////////////// Función de emojis aleatorios ///////////////////
+   // Arreglo de emojis
+   const emojis = ['🤓', '😄', '😊', '😎', '🥳', '🤔', '😶‍🌫️', '🤨', '🎰', '🎮', '🗺️', '😖', '🤯', '🤠', '😵‍💫', '🐉', '☠️', '👾', '🐋', '🐧', '👽', '🦉', '🦖', '🦜', '🐦‍⬛', '🦔', '🦥', '🍑', '🥒', '🛫🏢🏢', '🌉', '🗽', '☃️', '🍕', '🍔', '🎴', '🥶', '🤡', '⛳', '🗿', '💾', '🛣️', '♨️', '🔥', '🌊', '🕹️', '🌎', '🐱‍🐉', '🎞', '🎨', '🀄', '🍣', '🥐', '🌌'];
+
+   // Función para cambiar el emoji
+   function changeEmoji() {
+      const randomIndex = Math.floor(Math.random() * emojis.length);
+      const emojiElement = document.getElementById('emoji');
+      emojiElement.textContent = emojis[randomIndex];
+   }
+
+   // Cambia el emoji al cargar la página
+   window.onload = changeEmoji;
+   /////////////////// Función de emojis aleatorios ///////////////////
+
+   const buttons = document.getElementsByName('data-modal');
+
+   const modal = document.getElementById('modal');
+   const modalTitle = document.getElementById('modalTitle');
+   const modalForm = document.getElementById('modalForm');
+   const closeModal = document.getElementById('closeModal');
+
+      buttons.forEach(button => {
+      button.addEventListener('click', function() {
+         const action = this.getAttribute('data-modal');
+         openModal(action);
+      });
+   });
+
+   // images.forEach(image => {
+   //    image.addEventListener('click', function() {
+   //       const action = this.getAttribute('data-modal');
+   //       openModal(action);
+   //    });
+   // });
+
+   /////////////////////////////////////////////// Forms de manejo ///////////////////////////////////////////////
+   function openModal(action) {
+      modal.style.display = 'flex'; // Mostrar el modal
+      modalTitle.textContent = action.charAt(0).toUpperCase() + action.slice(1); // Título dinámico
+
+      // Limpiar contenido previo
+      modalForm.innerHTML = '';
+
+      if (action === 'Agregar') {
+            modalForm.innerHTML = `
+
+            <div class="dropdown-container" style="">
+               <div class="dropdown-input" id="tipoInput" onclick="toggleDropdown()">
+                  Tipo 
+                  <span class="arrow">&#9660;</span> <!-- Flecha hacia abajo -->
+               </div>
+
+               <div class="dropdown-menu" id="dropdownMenu">
+                  <div class="dropdown-item" onclick="selectOption('cuenta')">cuenta</div>
+                  <div class="dropdown-item" onclick="selectOption('T.Débido')">T.Débido</div>
+                  <div class="dropdown-item" onclick="selectOption('T.Crédito')">T.Crédito</div>
+               </div>
+            </div>
+
+            <label for="name">Nombre:</label><br>
+            <input class="flip-card__input" type="text" id="name" name="name"><br><br>
+            <label for="name">Nombre:</label><br>
+            <input class="flip-card__input" type="text" id="name" name="name"><br><br>
+            `;
+
+      } else if (action === 'Editar') {
+            modalForm.innerHTML = `
+               <label for="editName">Nombre a editar:</label><br>
+               <input type="text" id="editName" name="editName"><br><br>
+               <input type="submit" value="Editar">
+         `;
+      } else if (action === 'Eliminar') {
+         modalForm.innerHTML = `
+            <h3>¿Estás seguro de que deseas eliminar este elemento?</h3>
+         `;
+      }
+      else if (action === 'Ver') {
+         modalForm.innerHTML = `
+               <p>¿Estás seguro de que deseas eliminar este elemento?</p>
+               <input type="submit" value="Eliminar">
+         `;
+      }
+   }
+   /////////////////////////////////////////////// Forms de manejo ///////////////////////////////////////////////
+
+   // Cerrar el modal
+   closeModal.addEventListener('click', function() {
+      modal.style.display = 'none'; // Ocultar el modal
+   });
+
+   // Cerrar el modal al hacer clic fuera del contenido
+   window.addEventListener('click', function(event) {
+      if (event.target === modal) {
+         modal.style.display = 'none'; // Ocultar el modal
+      }
+   });
+
+
+   //////////////////////// Selección del Dropdown menu ////////////////////////
+   function toggleDropdown() {
+   const dropdown = document.getElementById('dropdownMenu');
+   dropdown.style.display = dropdown.style.display === 'flex' ? 'none' : 'flex';
+   }
+
+   function selectOption(value) {
+      const input = document.getElementById('tipoInput');
+      input.textContent = value; // Cambia el texto del input al seleccionado
+      document.getElementById('dropdownMenu').style.display = 'none'; // Oculta el menú
+   }
+   //////////////////////// Selección del Dropdown menu ////////////////////////
+</script>
+
+</html>

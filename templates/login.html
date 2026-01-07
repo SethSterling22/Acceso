@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+   {% load static %}
+<link rel="stylesheet" href="{% static 'login/styles.css' %}">
+<head>
+   <meta charset="UTF-8">
+   <title>Login</title>
+   <link rel="icon" type="image/png" href="{% static 'login/assets/icono_acceso.png' %}">
+</head>
+
+<div class="container">
+   <div class="wrapper">
+
+      {% comment %} Mensaje de error {% endcomment %}
+      {% if messages %}
+         {% for message in messages %}
+            <div class="error">
+               <div class="error__icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" viewBox="0 0 24 24" height="24" fill="none"><path fill="#393a37" d="m13 13h-2v-6h2zm0 4h-2v-2h2zm-1-15c-1.3132 0-2.61358.25866-3.82683.7612-1.21326.50255-2.31565 1.23915-3.24424 2.16773-1.87536 1.87537-2.92893 4.41891-2.92893 7.07107 0 2.6522 1.05357 5.1957 2.92893 7.0711.92859.9286 2.03098 1.6651 3.24424 2.1677 1.21325.5025 2.51363.7612 3.82683.7612 2.6522 0 5.1957-1.0536 7.0711-2.9289 1.8753-1.8754 2.9289-4.4189 2.9289-7.0711 0-1.3132-.2587-2.61358-.7612-3.82683-.5026-1.21326-1.2391-2.31565-2.1677-3.24424-.9286-.92858-2.031-1.66518-3.2443-2.16773-1.2132-.50254-2.5136-.7612-3.8268-.7612z"></path></svg>
+               </div>
+               <div class="error__title">{{ message }}</div>
+               <div class="error__close" onclick="closeError()"><svg xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 20 20" height="20"><path fill="#393a37" d="m15.8333 5.34166-1.175-1.175-4.6583 4.65834-4.65833-4.65834-1.175 1.175 4.65833 4.65834-4.65833 4.6583 1.175 1.175 4.65833-4.6583 4.6583 4.6583 1.175-1.175-4.6583-4.6583z"></path></svg></div>
+            </div>
+         {% endfor %}
+      {% endif %}
+      {% comment %} Mensaje de error {% endcomment %}
+      
+         <div class="card-switch">
+            <label class="switch">
+               
+               <input type="checkbox" class="toggle">
+               <span class="slider"></span>
+               <span class="card-side"></span>
+               <div class="flip-card__inner">
+
+               <div class="flip-card__front">
+                     <img src="{% static 'login/assets/loguito_acceso.png' %}" width="200vh">
+                  <div class="title">Log in</div>
+                  <form class="flip-card__form" method="post">
+                     {% csrf_token %}
+                     <input type="hidden" name="action" value="login">
+                     <input class="flip-card__input"  name="email" placeholder="Email" type="name" required>
+                     <input class="flip-card__input" name="password" placeholder="Password" type="password" required>
+                     <button class="flip-card__btn" type="submit">Let's go!</button>
+                  </form>
+               </div>
+
+                  <div class="flip-card__back">
+                     <img src="{% static 'login/assets/loguito_acceso.png' %}" width="200vh">
+                     <div class="title">Sign up</div>
+                     <form class="flip-card__form" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="signup">
+                        <input class="flip-card__input" placeholder="User Name" name="Nombre" type="name" required>
+                        <input class="flip-card__input" placeholder="Email" name="E_mail" type="email" required>
+                        <input class="flip-card__input" placeholder="Password" name="Pass" type="password" required>
+                        <input class="flip-card__input" placeholder="Confirm your Password" name="password2" type="password" required>
+                        <input type="hidden" name="Token" value="none">
+                        <button class="flip-card__btn" type="submit">Confirm!</button>
+                     </form>
+                  </div>
+                  
+               </div>
+            </label>
+      </div>
+   
+   </div>
+   </div>
+
+   <script>
+      function closeError() {
+         var errorDiv = document.querySelector('.error');
+         errorDiv.style.display = 'none';
+      }
+   </script>
+</html>
+
